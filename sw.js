@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chosen-club-v39';
+const CACHE_NAME = 'chosen-club-v40';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

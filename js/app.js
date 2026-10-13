@@ -500,7 +500,11 @@ function render() {
                     <button type="button" class="btn-claim-task btn-assign-toggle" data-idx="${idx}" title="Vzít si na starost">
                       + Já
                     </button>
-                  ` : ''}
+                  ` : `
+                    <button type="button" class="btn-unclaim-task btn-assign-toggle" data-idx="${idx}" title="Odhlásit se z úkolu">
+                      ✕ Odhlásit
+                    </button>
+                  `}
                   <button type="button" class="btn-task-delete" data-idx="${idx}" title="Odstranit úkol">✕</button>
                 </div>
               </div>

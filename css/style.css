@@ -628,6 +628,34 @@ body.dark-theme .btn-add-me-tag:hover {
 }
 
 .btn-claim-task:hover,
+
+/* Tlačítko pro odhlášení se z úkolu */
+.btn-unclaim-task {
+  background: var(--badge-bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  line-height: 1.2;
+}
+
+.btn-unclaim-task:hover {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #dc2626;
+}
+
+body.dark-theme .btn-unclaim-task:hover {
+  background: #450a0a;
+  border-color: #991b1b;
+  color: #f87171;
+}
+
 .btn-assign-toggle:hover {
   background: var(--teal-primary);
   color: #ffffff;
