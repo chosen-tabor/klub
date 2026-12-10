@@ -110,7 +110,7 @@ export const CONFIG = {
       season: '2. série',
       episodeNumber: '3. díl',
       title: 'Matthew 4:24',
-      day: 16, month: 12, dateStr: '16.12.',
+      day: 6, month: 1, year: 2027, dateStr: '6.1.',
       label: 'Středa 16. 12.',
       summary: 'V Sýrii Ježíš od rána do pozdní noci neúnavně uzdravuje davy trpících lidí. Učedníci mezitím u táborového ohně diskutují o svých představách o Mesiáši, které se rozcházejí s realitou. Dojde k ostré hádce, když Šimon vyčte Matoušovi jeho minulost výběrčího daní. Spory náhle utichnou ve chvíli, kdy se do tábora vrací k smrti vyčerpaný Ježíš, kterému matka Marie s láskou pomáhá do stanu.',
       characters: 'Ježíš, Marie (matka), Šimon Petr, Matouš, Ondřej, Marie Magdalena',
