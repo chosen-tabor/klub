@@ -779,7 +779,25 @@ function render() {
 }
 
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+  let refreshing = false;
+
+  // Jakmile nový Service Worker převezme kontrolu, stránka se jednou obnoví
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!refreshing) {
+      refreshing = true;
+      window.location.reload();
+    }
+  });
+
   navigator.serviceWorker.register('./sw.js').then((reg) => {
+    // Okamžitá kontrola aktualizací při otevření aplikace
     reg.update();
+
+    // Kontrola aktualizací i ve chvíli, kdy se uživatel vrátí do už otevřené aplikace na mobilu
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        reg.update();
+      }
+    });
   }).catch(console.error);
 }

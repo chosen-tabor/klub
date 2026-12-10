@@ -1,40 +1,68 @@
-const CACHE_NAME = 'chosen-club-v42';
+const CACHE_NAME = 'chosen-club-v43';
+
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './css/style.css',
-  './js/config.js',
+  './js/app.js',
   './js/api.js',
-  './js/store.js',
-  './js/app.js'
+  './js/config.js',
+  './js/store.js'
 ];
 
+// 1. Instalace – okamžité stažení základních souborů a přeskočení čekání
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
-  );
   self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => {
+      return cache.addAll(ASSETS_TO_CACHE);
+    })
+  );
 });
 
+// 2. Aktivace – smazání starých verzí cache a okamžité převzetí otevřených oken
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches.keys().then((cacheNames) => {
+      return Promise.all(
+        cacheNames
+          .filter((name) => name !== CACHE_NAME)
+          .map((name) => caches.delete(name))
+      );
+    }).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
+// 3. Načítání souborů – Network-First pro soubory aplikace, ignorování volání na Google Apps Script
 self.addEventListener('fetch', (event) => {
-  // Požadavky na Google Apps Script řeší živá síť
-  if (event.request.url.includes('script.google.com')) {
-    event.respondWith(fetch(event.request));
+  const url = new URL(event.request.url);
+
+  // Požadavky na Google Apps Script (tabulku) necháváme jít vždy přímo bez cache
+  if (url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com')) {
     return;
   }
 
-  // Ostatní statické assety: Cache First, fallback na Network
+  // Zpracováváme pouze vlastní GET požadavky aplikace
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin) {
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    // cache: 'no-cache' zajistí, že prohlížeč nepodstrčí starý config.js ze své HTTP mezipaměti
+    fetch(event.request, { cache: 'no-cache' })
+      .then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const responseClone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseClone);
+          });
+        }
+        return networkResponse;
+      })
+      .catch(() => {
+        // Offline režim – použijeme uloženou kopii z cache
+        return caches.match(event.request);
+      })
   );
 });
